@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baanweer Arnhem</title>
+<meta name="theme-color" content="#fdf6f0">
+<meta name="apple-mobile-web-app-title" content="Baanweer">
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--oranje:#c4500e;--inkt:#33180a;--zacht:#7a6257;--rand:#f0ddd0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fdf6f0;color:var(--inkt);font:15px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 40px}
+h1{margin:0 0 14px;font:600 1.7rem Fraunces,Georgia,serif}h1 em{color:var(--oranje)}
+.rij{display:flex;gap:6px;overflow-x:auto;padding:3px;margin-bottom:6px}
+button{font:inherit;color:var(--inkt);background:#fff;border:1px solid var(--rand);border-radius:999px;padding:8px 14px;white-space:nowrap;cursor:pointer}
+button[aria-pressed=true]{background:var(--oranje);border-color:var(--oranje);color:#fff;font-weight:700}
+button:focus-visible{outline:3px solid var(--inkt);outline-offset:1px}
+#uren button{min-width:74px;border-radius:16px}
+#uren small{display:block;color:var(--zacht)}
+#uren button[aria-pressed=true] small{color:#fff!important}
+#baan{position:relative;overflow:hidden;margin:12px 0;border-radius:24px;background:radial-gradient(circle at 85% 20%,#c9570f,#8f3506 75%);color:#fff;box-shadow:0 14px 30px #8f350640}
+.lijn{position:absolute;left:-10%;right:-10%;top:118px;height:9px;background:#fff6ee;transform:rotate(-9deg);opacity:.9}
+.bal{position:absolute;right:18px;top:24px;width:112px;height:112px;filter:drop-shadow(-10px 12px 8px #3a140088)}
+.held{position:relative;padding:150px 20px 20px}
+.held p{margin:4px 0}
+#kop{font-weight:600;opacity:.92}
+#oordeel{font:600 2.3rem/1.05 Fraunces,Georgia,serif}
+#gevoel{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;background:#0000002e}
+.cijfers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.cijfers div,.info{background:#fff;border:1px solid var(--rand);border-radius:18px;padding:13px 15px;color:var(--zacht)}
+.cijfers b{display:block;font-size:1.5rem;color:var(--inkt)}
+.info{margin:8px 0}.info p{margin:3px 0;color:var(--inkt)}.info span{color:var(--oranje);font-weight:700}
+small{color:var(--zacht)}
+.breed{width:100%;margin-top:8px;padding:12px}
+#deel{background:var(--inkt);color:#fff;border-color:var(--inkt)}
+[hidden]{display:none!important}
+main{padding-bottom:110px}
+#menu{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;background:#fff;border-top:1px solid var(--rand);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#menu button{flex:1;max-width:110px}
+.kaart{display:block;width:100%;text-align:left;border-radius:18px;margin:8px 0;padding:13px 15px;white-space:normal}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--rand);white-space:nowrap;color:var(--inkt)}
+.kies{background:#fdeadd}td button,th button{padding:5px 8px}
+#vooruit div{min-width:92px;text-align:center;color:var(--inkt);border-right:1px solid var(--rand);padding:4px}
+</style></head><body><main>
+<h1 style="display:flex;align-items:center;gap:10px"><img src="icon.png" alt="" width="44" height="44" style="border-radius:11px"><span>Baanweer <em>Arnhem</em></span></h1>
+<div class="rij" id="parken" role="group" aria-label="Park"></div>
+<div class="rij" id="soorten" role="group" aria-label="Ondergrond"></div>
+<div class="rij" id="dagen" role="group" aria-label="Dag"></div>
+<div class="rij" id="uren" role="group" aria-label="Speeluur"></div>
+<div id="p0">
+<section id="baan" aria-live="polite"><div class="lijn"></div>
+<svg class="bal" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#f6ff9a"/><stop offset=".6" stop-color="#d3e82c"/><stop offset="1" stop-color="#7f9410"/></radialGradient><clipPath id="c"><circle cx="50" cy="50" r="48"/></clipPath><filter id="v"><feTurbulence baseFrequency=".8" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g filter="url(#v)"><circle cx="50" cy="50" r="48" fill="url(#g)"/><g clip-path="url(#c)" fill="none" stroke="#fffdf0" stroke-width="4"><circle cx="-14" cy="50" r="50"/><circle cx="114" cy="50" r="50"/></g></g></svg>
+<div class="held"><p id="kop"></p><p id="oordeel">Weer ophalen…</p><p id="uitleg"></p><p id="gevoel"></p></div></section>
+<div class="cijfers" id="cijfers"></div>
+<div class="info"><span>Wanneer is de baan droog?</span><p id="droog">–</p></div>
+<div class="info"><span>Beste speeluur van deze dag</span><p id="beste">–</p></div>
+<div class="info"><span>Zon en licht</span><p id="licht">–</p></div>
+<button class="breed" id="deel">Deel deze verwachting</button>
+<button class="breed" id="ververs">Ververs het weer</button>
+</div>
+<div id="p1" hidden></div><div id="p2" hidden></div>
+<div id="p3" hidden><div class="info"><span>Per uur (tik op een tijd)</span><div class="scroll"><table id="tabel"></table></div></div>
+<div class="info"><span>Week vooruit</span><div class="rij" id="vooruit"></div></div></div>
+<nav id="menu" aria-label="Pagina’s"></nav>
+<p><small id="stand"></small></p>
+<p><small>Droogtijden en oordeel zijn een schatting. Kijk bij twijfel op de baan of bel de club. Weer: <a href="https://open-meteo.com/" style="color:var(--oranje)">Open-Meteo</a>.</small></p>
+</main><script src="app.js"></script></body></html>
